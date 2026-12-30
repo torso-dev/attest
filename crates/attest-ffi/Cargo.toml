@@ -1,6 +1,6 @@
 [package]
 name = "torso-attest-ffi"
-version = "0.1.0"
+version = "0.1.1"
 description = "UniFFI bindings for Torso Attest's verifier: WebAssembly for Node and bundlers, behind @torso/attest/server"
 edition.workspace = true
 rust-version.workspace = true

@@ -1,6 +1,6 @@
 {
   "name": "@torso/attest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Torso Attest: prove that requests come from a genuine copy of your app on real hardware. App Attest on iOS and Android Key Attestation (StrongBox or TEE) from a React Native Turbo Module, with a hardware-bound key per install; the server-side verifier is Rust compiled to WebAssembly",
   "homepage": "https://github.com/torso-dev/attest#readme",
   "bugs": {
