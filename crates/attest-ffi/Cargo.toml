@@ -1,0 +1,30 @@
+[package]
+name = "torso-attest-ffi"
+version = "0.1.0"
+description = "UniFFI bindings for Torso Attest's verifier: WebAssembly for Node and bundlers, behind @torso/attest/server"
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[lib]
+# cdylib: what wasm2 builds and ubrn reads the UniFFI metadata from; lib: tests.
+crate-type = ["lib", "cdylib"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+torso-attest.workspace = true
+uniffi.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+uniffi-runtime-wasm.workspace = true
+# wasm32 is single-threaded: without this UniFFI demands Send + Sync of every object.
+uniffi_core = { workspace = true, features = ["wasm-unstable-single-threaded"] }
+# RSA and ECDSA link crypto-bigint, which links getrandom; verification never draws from it, but
+# wasm32 needs a backend named to compile.
+getrandom = { workspace = true, features = ["wasm_js"] }
+
+[lints]
+workspace = true

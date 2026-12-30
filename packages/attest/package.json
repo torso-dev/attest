@@ -1,0 +1,98 @@
+{
+  "name": "@torso/attest",
+  "version": "0.1.0",
+  "description": "Torso Attest: prove that requests come from a genuine copy of your app on real hardware. App Attest on iOS and Android Key Attestation (StrongBox or TEE) from a React Native Turbo Module, with a hardware-bound key per install; the server-side verifier is Rust compiled to WebAssembly",
+  "homepage": "https://github.com/torso-dev/attest#readme",
+  "bugs": {
+    "url": "https://github.com/torso-dev/attest/issues"
+  },
+  "license": "MIT",
+  "author": "Rhimic Ltd.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/torso-dev/attest.git",
+    "directory": "packages/attest"
+  },
+  "files": [
+    "dist",
+    "src",
+    "android/build.gradle",
+    "android/src/main",
+    "ios/*.mm",
+    "ios/*.swift",
+    "*.podspec",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./src/ffi.ts",
+    "./src/ffi.workerd.ts",
+    "./dist/ffi.js",
+    "./dist/server.workerd.js"
+  ],
+  "react-native": "./src/index.native.ts",
+  "exports": {
+    ".": {
+      "react-native": "./src/index.native.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "workerd": "./dist/server.workerd.js",
+      "default": "./dist/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build-wasm.ts && tsdown",
+    "bindings": "node scripts/build-wasm.ts",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc -p . && tsc -p test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ubjs/core": "0.31.0-8",
+    "@ubjs/wasm": "0.31.0-8"
+  },
+  "devDependencies": {
+    "@torso/oxfmt-config": "^0.1.0",
+    "@torso/oxlint-config": "^0.1.0",
+    "@torso/tsconfig": "^0.1.0",
+    "@types/node": "26.6.5",
+    "oxfmt": "0.78.0",
+    "oxlint": "1.93.0",
+    "react-native": "0.88.1",
+    "tsdown": "0.23.2",
+    "typescript": "7.0.2",
+    "uniffi-bindgen-react-native": "0.31.0-8",
+    "vitest": "5.1.0",
+    "wrangler": "4.155.0"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.79"
+  },
+  "peerDependenciesMeta": {
+    "react-native": {
+      "optional": true
+    }
+  },
+  "codegenConfig": {
+    "name": "TorsoAttestSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/native",
+    "android": {
+      "javaPackageName": "dev.torso.attest"
+    },
+    "ios": {
+      "modulesProvider": {
+        "TorsoAttest": "RCTTorsoAttest"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "@torso/tsconfig/library.json",
+  "compilerOptions": {
+    // The package runs in React Native, browsers and Node, so no platform types in `src`.
+    // `crypto.getRandomValues` (server.ts) is declared where it's used.
+    "lib": ["ES2024"],
+    "types": []
+  },
+  "include": ["src", "tsdown.config.ts", "vitest.config.ts"]
+}

@@ -1,0 +1,12 @@
+node_modules/
+target/
+dist/
+.wrangler/
+
+# Built, not committed: the WebAssembly.
+packages/attest/src/generated/wasm/*.wasm
+
+# Gradle output when an app builds the Android module.
+packages/attest/android/build/
+packages/attest/android/.cxx/
+packages/attest/android/.gradle/

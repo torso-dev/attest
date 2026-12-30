@@ -1,0 +1,4 @@
+# Gradle output when the app builds this library.
+android/build/
+android/.cxx/
+android/.gradle/

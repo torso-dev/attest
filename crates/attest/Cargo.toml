@@ -1,0 +1,27 @@
+[package]
+name = "torso-attest"
+version = "0.1.0"
+description = "Torso Attest: verify that requests come from a genuine copy of an app on real hardware. App Attest and Android Key Attestation verification, and the per-request assertions made with the attested key"
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+ciborium.workspace = true
+p256.workspace = true
+p384.workspace = true
+rsa.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# `oid`: RSA PKCS#1 v1.5 verification needs each digest's algorithm identifier.
+sha2 = { workspace = true, features = ["oid"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+# Synthetic certificate chains under test roots, for every rejection path.
+rcgen.workspace = true
+
+[lints]
+workspace = true

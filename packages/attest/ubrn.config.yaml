@@ -1,0 +1,9 @@
+# uniffi-bindgen-react-native, for the server-side verifier only:
+#   wasm2 → src/generated/wasm (Node, Workers and browsers, through @ubjs/wasm)
+# The device side has no Rust: App Attest and the Android Keystore are platform APIs, called from
+# the hand-written Turbo Module (ios/, android/, src/native/NativeTorsoAttest.ts).
+rust:
+  directory: ../..
+  manifestPath: crates/attest-ffi/Cargo.toml
+wasm2:
+  ts: src/generated/wasm
